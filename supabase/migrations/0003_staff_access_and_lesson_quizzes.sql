@@ -26,11 +26,16 @@ revoke all on all functions in schema private from public;
 grant usage on schema private to anon, authenticated;
 grant execute on function private.my_role(), private.is_admin(), private.is_staff(), private.lesson_is_public(uuid) to anon, authenticated;
 
--- 2. School structure: administrators only.
-do $$ declare t text; begin
+-- 2. School structure: managed by the teaching team.
+--    The curriculum_* policies were created directly in the hosted database and never
+--    committed; they are replaced here so that the repository describes the real rules.
+do $$ declare r record; t text; begin
+  for r in select tablename, policyname from pg_policies where schemaname = 'public' and policyname like 'curriculum\_%' loop
+    execute format('drop policy %I on public.%I', r.policyname, r.tablename);
+  end loop;
   foreach t in array array['academic_levels','classes','tracks','subjects'] loop
-    execute format('drop policy if exists %I on public.%I', t||'_admin_all', t);
-    execute format('create policy %I on public.%I for all to authenticated using ((select private.is_admin())) with check ((select private.is_admin()))', t||'_admin_all', t);
+    execute format('drop policy if exists %I on public.%I', t||'_staff_all', t);
+    execute format('create policy %I on public.%I for all to authenticated using ((select private.is_staff())) with check ((select private.is_staff()))', t||'_staff_all', t);
   end loop;
 end $$;
 
