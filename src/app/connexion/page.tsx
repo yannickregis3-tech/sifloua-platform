@@ -20,7 +20,8 @@ export default function Login() {
       const supabase = createClient();
       const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
       if (authError) throw authError;
-      router.push("/apprendre");
+      const next = new URLSearchParams(window.location.search).get("next") ?? "";
+      router.push(/^\/(?![\/\\])/.test(next) ? next : "/apprendre");
       router.refresh();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Connexion impossible. Réessaie.");

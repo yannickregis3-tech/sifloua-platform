@@ -38,7 +38,7 @@ export default async function Evaluations({searchParams}:{searchParams:Params}) 
     <label>Numéro de la bonne réponse<input name="correct_index" type="number" min="1" defaultValue="1" required/></label>
     <label>Difficulté<select name="difficulty" defaultValue="MEDIUM"><option value="EASY">Facile</option><option value="MEDIUM">Moyenne</option><option value="HARD">Difficile</option></select></label>
     <label>Explication de la correction<textarea name="explanation" rows={3} placeholder="Explique pourquoi cette réponse est correcte."/></label>
-    <input type="hidden" name="type" value="MCQ"/><button className="btn primary">Enregistrer la question</button>
+    <button className="btn primary">Enregistrer la question</button>
    </form></article>
    <div className="cards">{questions.map(q=><article className="card" key={q.id}><div className="eyebrow">{q.status??"Question"} · {q.difficulty??"Difficulté non définie"}</div><h3>{q.prompt}</h3><p>Leçon : {lessonName(q.lesson_id)}</p><ol>{answers.filter(a=>a.question_id===q.id).map(a=><li key={a.id} style={{marginBottom:6}}>{a.answer_text} {a.is_correct?"✓ Bonne réponse":""}</li>)}</ol>{q.explanation&&<details><summary>Voir l’explication</summary><p>{q.explanation}</p></details>}</article>)}</div>
   </section>

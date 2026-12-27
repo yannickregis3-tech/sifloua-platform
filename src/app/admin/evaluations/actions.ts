@@ -16,7 +16,7 @@ export async function createQuestion(formData: FormData) {
   const supabase = await requireAdmin();
   const lesson_id = String(formData.get("lesson_id") ?? "");
   const prompt = String(formData.get("prompt") ?? "").trim();
-  const type = String(formData.get("type") ?? "MCQ");
+  const type = "SINGLE_CHOICE"; // Le formulaire accepte une seule bonne réponse.
   const difficulty = String(formData.get("difficulty") ?? "MEDIUM");
   const explanation = String(formData.get("explanation") ?? "").trim() || null;
   const answers = String(formData.get("answers") ?? "").split("\n").map(v=>v.trim()).filter(Boolean);

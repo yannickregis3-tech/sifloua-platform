@@ -1,0 +1,67 @@
+.reading{max-width:760px;padding:20px 0 88px;line-height:1.7}
+.reading h1{font:800 clamp(30px,6vw,44px)/1.15 Manrope,sans-serif;letter-spacing:-1.2px;margin:18px 0 10px;text-wrap:balance}
+.reading .lead{margin:0 0 28px}
+.back{display:inline-block;padding:8px 0;color:var(--green);font-weight:700;font-size:14px}
+.nav .btn,.quiz .btn,.reading form .btn{cursor:pointer;font-family:inherit}
+button.primary{border:0}
+.btn:disabled{opacity:.6;cursor:default!important;box-shadow:none}
+a:focus-visible,button:focus-visible,.choice:focus-within{outline:3px solid var(--green);outline-offset:2px}
+.reading .btn.primary{background:#bf4a16}
+.chapter{margin-top:40px}
+.chapter h2,.quiz h2,.gate h2{font:800 23px/1.25 Manrope,sans-serif;letter-spacing:-.5px;margin:0 0 8px}
+.chapter>p{color:var(--muted);margin:0 0 14px}
+.lesson-list,.class-grid{list-style:none;margin:0;padding:0}
+.lesson-list li{border-top:1px solid var(--line)}
+.lesson-list li:last-child{border-bottom:1px solid var(--line)}
+.lesson-list a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 4px}
+.lesson-list a:hover strong{color:var(--green)}
+.lesson-list strong,.lesson-list small{display:block}
+.lesson-list small{color:var(--muted);font-size:14px;line-height:1.5}
+.lesson-list em{flex:none;font-style:normal;font-size:13px;font-weight:700;color:var(--muted)}
+.lesson-list em.done{color:var(--green)}
+.class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.class-grid li>*{display:block;height:100%;padding:16px;border:1px solid var(--line);border-radius:14px}
+.class-grid a{background:#fff}
+.class-grid a:hover{border-color:var(--green)}
+.class-grid span{color:var(--muted)}
+.class-grid strong,.class-grid small{display:block}
+.class-grid a small{color:var(--green);font-weight:700}
+.progress-summary{display:grid;gap:12px;justify-items:start}
+.progress-summary p{margin:0}
+.progress-summary progress{width:100%;height:10px;accent-color:var(--green)}
+.lesson-content .block{margin:0 0 28px}
+.lesson-content h2{font:700 20px/1.3 Manrope,sans-serif;margin:0 0 8px}
+.lesson-content p{margin:0 0 10px}
+.lesson-content ul,.lesson-content ol{margin:0 0 10px;padding-left:22px}
+.lesson-content li{margin-bottom:6px}
+.lesson-content li,.lesson-content p,.question legend,.choice span{overflow-wrap:anywhere}
+.lesson-content .key,.lesson-content .warn,.lesson-content .example{padding:18px 20px 10px;border-radius:14px}
+.lesson-content .key{background:#e7f4ec}
+.lesson-content .warn{background:#fff0e6}
+.lesson-content .example{background:#fff;border:1px solid var(--line)}
+.draft-note{background:#fff0e6;border-radius:12px;padding:12px 16px;font-size:14px;margin:8px 0}
+.quiz{margin-top:48px;border-top:1px solid var(--line);padding-top:32px}
+.quiz-top{scroll-margin-top:16px}
+.quiz-top p{color:var(--muted);margin:0 0 8px}
+.score{display:flex;align-items:center;gap:16px;border-radius:14px;padding:16px 20px;margin-top:12px}
+.score strong{font:800 28px Manrope,sans-serif;white-space:nowrap}
+.score.good{background:#e7f4ec}
+.score.retry{background:#fff0e6}
+.question{border:0;margin:28px 0;padding:0;min-width:0}
+.question legend{padding:0;margin-bottom:12px;font-weight:700;font-size:17px}
+.question legend small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.choice{display:flex;align-items:center;gap:12px;padding:13px 16px;margin-bottom:8px;background:#fff;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.choice input{accent-color:var(--green);width:18px;height:18px;flex:none;margin:0}
+.choice b{margin-left:auto;font-size:13px;text-align:right}
+.choice.picked,.choice.good{border-color:var(--green);background:#f1f8f4}
+.choice.good b{color:var(--green)}
+.choice.bad{border-color:#b42318;background:#fdf1ef}
+.choice.bad b{color:#b42318}
+.question:disabled .choice{cursor:default}
+.explanation{margin:10px 0 0;color:var(--muted)}
+.form-error{color:#b42318;font-weight:700}
+.gate{margin-top:40px}
+.next-lesson{display:block;margin-top:40px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.next-lesson small,.next-lesson strong{display:block}
+.next-lesson small{color:var(--muted)}
+.next-lesson:hover{border-color:var(--green)}

@@ -74,7 +74,7 @@ export async function createModule(formData: FormData) {
 export async function createLesson(formData: FormData) {
   const supabase = await requireAdmin(); const title = String(formData.get("title") ?? "").trim(); const module_id = String(formData.get("module_id") ?? "");
   if (!title || !module_id) redirect("/admin/programmes?error=lecon-incomplete");
-  const { error } = await supabase.from("lessons").insert({ title, module_id, summary: String(formData.get("summary") ?? "").trim() || null, content: { format: "html", body: String(formData.get("content") ?? "").trim() }, curriculum_status: "STRUCTURED_DRAFT", status: "DRAFT" });
+  const { error } = await supabase.from("lessons").insert({ title, module_id, summary: String(formData.get("summary") ?? "").trim() || null, content: { format: "markdown", body: String(formData.get("content") ?? "").trim() }, curriculum_status: "STRUCTURED_DRAFT", status: "DRAFT" });
   revalidatePath("/admin/programmes"); redirect(error ? "/admin/programmes?error=creation-lecon" : "/admin/programmes?success=lecon");
 }
 
@@ -99,8 +99,19 @@ export async function updateLesson(formData: FormData) {
   const sort_order = Number(formData.get("sort_order") ?? 0);
   if (!id || !title) redirect("/admin/programmes?error=lecon-incomplete");
   const { error } = await supabase.from("lessons").update({
-    title, summary, content: { format: "html", body }, duration_minutes: duration > 0 ? duration : null, sort_order
+    title, summary, content: { format: "markdown", body }, duration_minutes: duration > 0 ? duration : null, sort_order
   }).eq("id", id);
   revalidatePath("/admin/programmes");
   redirect(error ? "/admin/programmes?error=modification-lecon" : "/admin/programmes?success=lecon-modifiee");
+}
+
+// Change le statut d’un chapitre, de ses leçons et de leurs questions en une fois.
+export async function updateModuleStatus(formData: FormData) {
+  const supabase = await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const status = String(formData.get("status") ?? "");
+  if (!id || !["DRAFT", "SUBMITTED", "PUBLISHED", "ARCHIVED"].includes(status)) redirect("/admin/programmes?error=statut-invalide");
+  const { error } = await supabase.rpc("set_module_status", { p_module_id: id, p_status: status });
+  revalidatePath("/admin/programmes");
+  redirect(error ? "/admin/programmes?error=statut-chapitre" : "/admin/programmes?success=statut-chapitre");
 }
